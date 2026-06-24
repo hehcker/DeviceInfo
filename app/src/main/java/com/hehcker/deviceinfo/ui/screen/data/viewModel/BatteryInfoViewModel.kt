@@ -38,7 +38,7 @@ class BatteryInfoViewModel(application: Application) : AndroidViewModel(applicat
         addIfValid("Status",       Battery.formatStatusLabel(info.status))
         addIfValid("Health",       Battery.formatHealthLabel(info.health))
         addIfValid("Cycle Count",  Battery.formatCycleCount(info.cycleCount))
-        addIfValid("Current Now",  Battery.formatCurrentNow(info.currentNow))
+        addIfValid("Current Now",  Battery.formatCurrentNow(info.currentNow, info.status))
         addIfValid("Charge Counter", Battery.formatChargeCounter(info.chargeCounter))
         addIfValid("Power Source", Battery.formatPowerSourceLabel(info.powerSource))
         addIfValid("Temperature",  Battery.formatTemperature(info.temperature))

@@ -1,6 +1,7 @@
 package com.hehcker.deviceinfo.data.battery
 
 import android.os.BatteryManager
+import kotlin.math.abs
 
 object Battery {
     fun formatLevel(level: Int) =
@@ -12,12 +13,19 @@ object Battery {
     fun formatVoltage(voltage: Int) =
         if (voltage >= 0) "$voltage mV" else null
 
-    fun formatCurrentNow(currentNow: Long): String? =
-        when {
-            currentNow < 0L -> "+${-currentNow / 1000} mA"
-            currentNow > 0L -> "-${currentNow / 1000} mA"
-            else -> null
+    fun formatCurrentNow(currentNow: Long, status: Int): String? {
+        if (currentNow == 0L) return null
+        val value = abs(currentNow) / 1000
+        val sign = when (status) {
+            BatteryManager.BATTERY_STATUS_CHARGING -> "+"
+
+            BatteryManager.BATTERY_STATUS_DISCHARGING,
+            BatteryManager.BATTERY_STATUS_NOT_CHARGING -> "-"
+
+            else -> if (currentNow > 0L) "+" else "-"
         }
+        return "$sign$value mA"
+    }
 
     fun formatChargeCounter(chargeCounter: Long) =
         if (chargeCounter >= 0) "${chargeCounter / 1000} mAh" else null
