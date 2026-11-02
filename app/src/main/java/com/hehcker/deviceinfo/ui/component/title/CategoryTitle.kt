@@ -15,6 +15,6 @@ fun CategoryTitle(
         text = title,
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(vertical = 8.dp)
+        modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
     )
 }

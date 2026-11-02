@@ -44,7 +44,7 @@ fun DataScreenHeader(
         navigationIcon = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 FilledTonalIconButton(
-                    modifier = Modifier.padding(start = 8.dp),
+                    modifier = Modifier.padding(start = 16.dp),
                     onClick = onBack,
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
