@@ -20,20 +20,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hehcker.deviceinfo.data.DataRepository
+import com.hehcker.deviceinfo.ui.component.list.GroupPosition
+import com.hehcker.deviceinfo.ui.component.list.shape
 
 @Composable
-fun InspectWarningHeader() {
+fun InspectWarningHeader(position: GroupPosition) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(
-                RoundedCornerShape(
-                    topStart = 20.dp,
-                    topEnd = 20.dp,
-                    bottomStart = 4.dp,
-                    bottomEnd = 4.dp
-                )
-            ),
+            .clip(position.shape),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.errorContainer,
             contentColor = MaterialTheme.colorScheme.onErrorContainer

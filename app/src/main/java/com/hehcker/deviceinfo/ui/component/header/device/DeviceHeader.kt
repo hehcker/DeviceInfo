@@ -20,12 +20,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hehcker.deviceinfo.ui.theme.CustomColors.listItemColors
 import com.hehcker.deviceinfo.ui.theme.WRShapeDefaults.middleListItemShape
-import com.hehcker.deviceinfo.ui.theme.WRShapeDefaults.topListItemShape
+import com.hehcker.deviceinfo.ui.component.list.GroupPosition
+import com.hehcker.deviceinfo.ui.component.list.shape
 
 @Composable
 fun DeviceHeader(
     model: String, marketingName: String?,
     brandIconRes: Int,
+    position: GroupPosition,
     modifier: Modifier = Modifier
 ) {
     val modelText = marketingName
@@ -34,8 +36,8 @@ fun DeviceHeader(
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .clip(topListItemShape)
+        modifier = modifier
+            .clip(position.shape)
             .fillMaxWidth()
             .background(listItemColors.containerColor)
             .padding(16.dp),

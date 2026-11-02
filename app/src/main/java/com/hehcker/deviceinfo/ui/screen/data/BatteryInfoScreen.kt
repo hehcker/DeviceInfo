@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -38,9 +37,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hehcker.deviceinfo.ui.component.header.DataScreenHeader
 import com.hehcker.deviceinfo.ui.component.list.InfoListItem
+import com.hehcker.deviceinfo.ui.component.list.listGroup
 import com.hehcker.deviceinfo.ui.component.header.battery.BatteryLevelProgressBar
 import com.hehcker.deviceinfo.ui.screen.data.viewModel.BatteryInfoViewModel
-import com.hehcker.deviceinfo.ui.theme.CustomColors.listItemColors
 import com.hehcker.deviceinfo.ui.theme.CustomColors.topBarColors
 
 @Composable
@@ -120,14 +119,12 @@ fun BatteryInfoScreen(
             item {
                 Spacer(modifier = Modifier.height(12.dp))
             }
-            if (details.isNotEmpty()) {
-                itemsIndexed(details) { index, item ->
+            listGroup {
+                items(details) { item, position ->
                     InfoListItem(
                         label = item.label,
                         value = item.value,
-                        colors = listItemColors,
-                        items = details.size,
-                        index = index
+                        position = position
                     )
                 }
             }

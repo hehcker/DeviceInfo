@@ -4,7 +4,6 @@ package com.hehcker.deviceinfo.ui.screen.data
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -22,6 +21,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import com.hehcker.deviceinfo.ui.component.header.DataScreenHeader
 import com.hehcker.deviceinfo.ui.component.list.InfoListItem
+import com.hehcker.deviceinfo.ui.component.list.listGroup
 import com.hehcker.deviceinfo.ui.theme.CustomColors.topBarColors
 
 @Composable
@@ -52,18 +52,12 @@ fun SampleScreen(onBack: () -> Unit) {
             item {
                 Spacer(modifier = Modifier.height(16.dp))
             }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    InfoListItem(
-                        label = "This",
-                        value = "is item!!",
-                        items = 2, index = 0
-                    )
-                    InfoListItem(
-                        label = "and",
-                        value = "another one",
-                        items = 2, index = 1
-                    )
+            listGroup {
+                item { position ->
+                    InfoListItem(label = "This", value = "is item!!", position = position)
+                }
+                item { position ->
+                    InfoListItem(label = "and", value = "another one", position = position)
                 }
             }
             item {

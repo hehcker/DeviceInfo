@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -31,9 +30,9 @@ import com.hehcker.deviceinfo.ui.component.header.DataScreenHeader
 import com.hehcker.deviceinfo.ui.component.header.system.AndroidVersionHeader
 
 import com.hehcker.deviceinfo.ui.component.list.InfoListItem
+import com.hehcker.deviceinfo.ui.component.list.listGroup
 import com.hehcker.deviceinfo.ui.component.sheet.ModalBottomListSheet
 import com.hehcker.deviceinfo.ui.screen.data.viewModel.SystemInfoViewModel
-import com.hehcker.deviceinfo.ui.theme.CustomColors.listItemColors
 import com.hehcker.deviceinfo.ui.theme.CustomColors.topBarColors
 
 @Composable
@@ -82,16 +81,15 @@ fun SystemInfoScreen(
             item {
                 Spacer(modifier = Modifier.height(16.dp))
             }
-            item {
-                AndroidVersionHeader(viewModel.systemInfo.androidVersion)
-            }
-            if (details.isNotEmpty()) {
-                itemsIndexed(details) { index, item ->
+            listGroup {
+                item { position ->
+                    AndroidVersionHeader(viewModel.systemInfo.androidVersion, position)
+                }
+                items(details) { item, position ->
                     InfoListItem(
                         label = item.label,
                         value = item.value,
-                        items = details.size + 1,
-                        index = index + 1,
+                        position = position,
                         onClick = if (item.isClickable) {
                             { showSheet = item.label }
                         } else {

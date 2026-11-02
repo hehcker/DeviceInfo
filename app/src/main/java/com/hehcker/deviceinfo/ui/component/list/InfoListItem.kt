@@ -50,8 +50,7 @@ import kotlinx.coroutines.launch
 fun InfoListItem(
     label: String,
     value: String,
-    items: Int,
-    index: Int,
+    position: GroupPosition,
     modifier: Modifier = Modifier,
     colors: ListItemColors = listItemColors,
     tonalElevation: Dp = ListItemDefaults.Elevation,
@@ -84,8 +83,7 @@ fun InfoListItem(
             colors = colors,
             tonalElevation = tonalElevation,
             shadowElevation = shadowElevation,
-            items = items,
-            index = index,
+            position = position,
             onClick = onClick,
             isMenuOpen = showMenu,
             onLongClick = {
@@ -149,8 +147,7 @@ fun InfoListItem(
     colors: ListItemColors = listItemColors,
     tonalElevation: Dp = ListItemDefaults.Elevation,
     shadowElevation: Dp = ListItemDefaults.Elevation,
-    items: Int,
-    index: Int,
+    position: GroupPosition,
     isMenuOpen: Boolean = false,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null
@@ -160,8 +157,8 @@ fun InfoListItem(
     val isPressed by interactionSource.collectIsPressedAsState()
     val shouldAnimate = isMenuOpen || isPressed || isHovered
 
-    val topBase = if (items == 1 || index == 0) 20.dp else 4.dp
-    val bottomBase = if (items == 1 || index == items - 1) 20.dp else 4.dp
+    val topBase = if (position.isFirst) 20.dp else 4.dp
+    val bottomBase = if (position.isLast) 20.dp else 4.dp
 
     val top by animateDpAsState(
         targetValue = if (shouldAnimate) 24.dp else topBase,

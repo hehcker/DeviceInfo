@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -30,8 +29,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hehcker.deviceinfo.ui.component.header.DataScreenHeader
 import com.hehcker.deviceinfo.ui.component.list.InfoListItem
+import com.hehcker.deviceinfo.ui.component.list.listGroup
 import com.hehcker.deviceinfo.ui.component.sheet.ModalBottomListSheet
-import com.hehcker.deviceinfo.ui.component.title.CategoryTitle
 import com.hehcker.deviceinfo.ui.screen.data.viewModel.DisplayInfoViewModel
 import com.hehcker.deviceinfo.ui.theme.CustomColors.topBarColors
 
@@ -92,29 +91,22 @@ fun DisplayInfoScreen(
                 Spacer(modifier = Modifier.height(16.dp))
             }
             sections.forEachIndexed { sectionIndex, section ->
-                if (section.items.isNotEmpty()) {
-                    if (sections.size > 1) {
-                        item {
-                            CategoryTitle(section.displayInfo.name)
-                        }
-                    }
-                    itemsIndexed(section.items) { index, item ->
+                listGroup(
+                    // no title for a single display
+                    title = section.displayInfo.name.takeIf { sections.size > 1 },
+                    topSpacing = if (sectionIndex > 0) 20.dp else 0.dp
+                ) {
+                    items(section.items) { item, position ->
                         InfoListItem(
                             label = item.label,
                             value = item.value,
-                            items = section.items.size,
-                            index = index,
+                            position = position,
                             onClick = if (item.isClickable) {
                                 { showSheet = sectionIndex to item.label }
                             } else {
                                 null
                             }
                         )
-                    }
-                    if (sectionIndex != sections.lastIndex) {
-                        item {
-                            Spacer(modifier = Modifier.height(20.dp))
-                        }
                     }
                 }
             }

@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.hehcker.deviceinfo.R
 import com.hehcker.deviceinfo.data.DataRepository
 import com.hehcker.deviceinfo.ui.component.list.InfoListItem
-import com.hehcker.deviceinfo.ui.component.title.CategoryTitle
+import com.hehcker.deviceinfo.ui.component.list.listGroup
 import com.hehcker.deviceinfo.ui.theme.CustomColors.topBarColors
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -137,36 +137,33 @@ fun SettingsScreen(onBack: () -> Unit) {
                 .fillMaxSize(),
             contentPadding = innerPadding
         ) {
-            item {
-                CategoryTitle("System Information")
-            }
-            item {
-                InfoListItem(
-                    headlineContent = {
-                        Text(
-                            "Export",
-                            style = typography.titleMedium
-                        )
-                    },
-                    supportingContent = { Text("Save data as human readable json") },
-                    onClick = { exportLauncher.launch("di_export_${Build.MODEL}_${System.currentTimeMillis()}.json") },
-                    index = 0,
-                    items = 2
-                )
-            }
-            item {
-                InfoListItem(
-                    headlineContent = {
-                        Text(
-                            "Load",
-                            style = typography.titleMedium
-                        )
-                    },
-                    supportingContent = { Text("Import json file to inspect another system") },
-                    onClick = { importLauncher.launch(arrayOf("application/json", "application/octet-stream")) },
-                    index = 1,
-                    items = 2
-                )
+            listGroup(title = "System Information") {
+                item { position ->
+                    InfoListItem(
+                        headlineContent = {
+                            Text(
+                                "Export",
+                                style = typography.titleMedium
+                            )
+                        },
+                        supportingContent = { Text("Save data as human readable json") },
+                        onClick = { exportLauncher.launch("di_export_${Build.MODEL}_${System.currentTimeMillis()}.json") },
+                        position = position
+                    )
+                }
+                item { position ->
+                    InfoListItem(
+                        headlineContent = {
+                            Text(
+                                "Load",
+                                style = typography.titleMedium
+                            )
+                        },
+                        supportingContent = { Text("Import json file to inspect another system") },
+                        onClick = { importLauncher.launch(arrayOf("application/json", "application/octet-stream")) },
+                        position = position
+                    )
+                }
             }
         }
     }

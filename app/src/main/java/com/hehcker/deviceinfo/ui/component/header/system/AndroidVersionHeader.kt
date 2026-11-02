@@ -21,17 +21,19 @@ import androidx.compose.ui.unit.dp
 import com.hehcker.deviceinfo.R
 import com.hehcker.deviceinfo.ui.theme.CustomColors.listItemColors
 import com.hehcker.deviceinfo.ui.theme.WRShapeDefaults.middleListItemShape
-import com.hehcker.deviceinfo.ui.theme.WRShapeDefaults.topListItemShape
+import com.hehcker.deviceinfo.ui.component.list.GroupPosition
+import com.hehcker.deviceinfo.ui.component.list.shape
 
 @Composable
 fun AndroidVersionHeader(
     version: String,
+    position: GroupPosition,
     modifier: Modifier = Modifier
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
-            .clip(topListItemShape)
+            .clip(position.shape)
             .fillMaxWidth()
             .background(listItemColors.containerColor)
             .padding(16.dp),
