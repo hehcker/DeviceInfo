@@ -2,6 +2,11 @@ package com.hehcker.deviceinfo.ui.screen.main
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import com.hehcker.deviceinfo.ui.splash.splashIconTarget
+import com.hehcker.deviceinfo.ui.component.icon.AppIcon
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -65,11 +70,15 @@ fun MainScreen(onNavigate: (Screen) -> Unit) {
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(
-                        text = importedDump?.deviceInfo?.model ?: "Device Info",
-                        style = typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AppIcon(size = 32.dp, modifier = Modifier.splashIconTarget())
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = importedDump?.deviceInfo?.model ?: "Device Info",
+                            style = typography.headlineSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 },
                 actions = {
                     IconButton(onClick = { onNavigate(Screen.Settings) }) {

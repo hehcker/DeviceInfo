@@ -2,4 +2,11 @@
 <resources>
 
     <style name="Theme.DeviceInfo" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.DeviceInfo.Starting" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/icon_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.DeviceInfo</item>
+    </style>
 </resources>
