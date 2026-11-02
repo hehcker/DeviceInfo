@@ -7,5 +7,6 @@ sealed interface Screen {
     data object SystemInfo : Screen
     data object DisplayInfo : Screen
     data object BatteryInfo : Screen
+    data object MemoryInfo : Screen
     data object Sample : Screen
 }

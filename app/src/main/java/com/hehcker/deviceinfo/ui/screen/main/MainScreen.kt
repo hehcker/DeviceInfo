@@ -53,6 +53,7 @@ private val mainEntries = listOf(
     MainEntry("System", "Android version, build details", R.drawable.ic_system, 1, Screen.SystemInfo),
     MainEntry("Display", "Display size, modes, hdr and other features", R.drawable.ic_display, 2, Screen.DisplayInfo),
     MainEntry("Battery", "Cycles, temperature, and health", R.drawable.ic_battery, 3, Screen.BatteryInfo),
+    MainEntry("Memory", "RAM, storage, and swap usage", R.drawable.ic_memory, 4, Screen.MemoryInfo),
     MainEntry("sample", "samples", R.drawable.ic_back, 9, Screen.Sample),
 )
 

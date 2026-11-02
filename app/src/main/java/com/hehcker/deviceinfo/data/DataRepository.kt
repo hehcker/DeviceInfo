@@ -7,6 +7,8 @@ import com.hehcker.deviceinfo.data.device.DeviceInfo
 import com.hehcker.deviceinfo.data.device.DeviceInfoProvider
 import com.hehcker.deviceinfo.data.display.DisplayInfo
 import com.hehcker.deviceinfo.data.display.DisplayInfoProvider
+import com.hehcker.deviceinfo.data.memory.MemoryInfo
+import com.hehcker.deviceinfo.data.memory.MemoryInfoProvider
 import com.hehcker.deviceinfo.data.system.SystemInfo
 import com.hehcker.deviceinfo.data.system.SystemInfoProvider
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +41,10 @@ object DataRepository {
         return _importedDump.value?.batteryInfo ?: BatteryInfoProvider.get(context)
     }
 
+    fun getMemoryInfo(context: Context): MemoryInfo {
+        return _importedDump.value?.memoryInfo ?: MemoryInfoProvider.get(context)
+    }
+
     fun importDump(jsonString: String): Boolean {
         return try {
             val parsed = json.decodeFromString<DeviceDump>(jsonString)
@@ -55,7 +61,8 @@ object DataRepository {
             deviceInfo = DeviceInfoProvider.get(context),
             systemInfo = SystemInfoProvider.get(context),
             displayInfos = DisplayInfoProvider.getAll(context),
-            batteryInfo = BatteryInfoProvider.get(context)
+            batteryInfo = BatteryInfoProvider.get(context),
+            memoryInfo = MemoryInfoProvider.get(context)
         )
         return json.encodeToString(dump)
     }
