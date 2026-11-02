@@ -26,24 +26,27 @@ object ShellExecutor {
         )
     }
 
-    private val rootEnabled: Boolean get() = settings.useRoot.value
+    val rootEnabled: Boolean get() = settings.useRoot.value
 
     @WorkerThread
     fun execute(command: String): Result? =
         if (rootEnabled) executeAsRoot(command) else executeAsApp(command)
 
     @WorkerThread
-    fun readLines(path: String): List<String>? {
+    fun executeAsRootIfEnabled(command: String, logFailures: Boolean = true): Result? =
+        if (rootEnabled) executeAsRoot(command, logFailures) else null
+
+    @WorkerThread
+    fun readLines(path: String, logFailures: Boolean = true): List<String>? {
         runCatching { return File(path).readLines() }
-        if (!rootEnabled) return null
-        return executeAsRoot("cat '$path'")?.takeIf { it.isSuccess }?.output
+        return executeAsRootIfEnabled("cat '$path'", logFailures)?.takeIf { it.isSuccess }?.output
     }
 
     @WorkerThread
     fun requestRoot(): Boolean = runCatching { Shell.getShell().isRoot }.getOrDefault(false)
 
     @WorkerThread
-    private fun executeAsRoot(command: String): Result? {
+    private fun executeAsRoot(command: String, logFailures: Boolean = true): Result? {
         if (!requestRoot()) {
             Log.w(TAG, "root is enabled but not granted, why?")
             return null
@@ -51,7 +54,7 @@ object ShellExecutor {
         return runCatching {
             val result = Shell.cmd(command).exec()
             Result(result.code, result.out).also {
-                if (!it.isSuccess) Log.w(TAG, "failed to exec: (${it.exitCode}): $command\n${it.output}")
+                if (!it.isSuccess && logFailures) Log.w(TAG, "failed to exec: (${it.exitCode}): $command\n${it.output}")
             }
         }.onFailure { Log.e(TAG, "failed to exec: $command", it) }.getOrNull()
     }

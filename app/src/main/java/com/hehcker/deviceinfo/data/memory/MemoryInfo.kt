@@ -6,7 +6,10 @@ import kotlinx.serialization.Serializable
 data class MemoryInfo(
     val ram: RamInfo,
     val internalStorage: StorageInfo,
-    val swaps: List<SwapInfo>
+    val swaps: List<SwapInfo>,
+    val swapTotal: Long = 0,
+    val swapFree: Long = 0,
+    val storageDevice: StorageDevice? = null,
 )
 
 @Serializable

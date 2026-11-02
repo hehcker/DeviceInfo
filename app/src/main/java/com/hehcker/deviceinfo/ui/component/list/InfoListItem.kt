@@ -1,18 +1,12 @@
 package com.hehcker.deviceinfo.ui.component.list
 
-import android.content.ClipData
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
@@ -21,24 +15,14 @@ import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import com.hehcker.deviceinfo.ui.theme.CustomColors.listItemColors
-import kotlinx.coroutines.launch
 
 /**
  * overload that takes a just label and value
@@ -58,24 +42,7 @@ fun InfoListItem(
     onClick: (() -> Unit)? = null,
     enableCopyMenu: Boolean = true
 ) {
-    val density = LocalDensity.current
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
-    var showMenu by remember { mutableStateOf(false) }
-    var pressOffsetX by remember { mutableStateOf(0f) }
-
-    Box(
-        modifier = Modifier.pointerInput(Unit) {
-            awaitEachGesture {
-                val down = awaitFirstDown(
-                    requireUnconsumed = false,
-                    pass = PointerEventPass.Initial
-                )
-                pressOffsetX = down.position.x
-            }
-        }
-    ) {
-
+    CopyMenuBox(label = label, value = value, enabled = enableCopyMenu) { isMenuOpen, onLongClick ->
         InfoListItem(
             headlineContent = { Text(text = label, style = typography.titleMedium) },
             supportingContent = { Text(text = value, style = typography.bodyMedium) },
@@ -85,54 +52,9 @@ fun InfoListItem(
             shadowElevation = shadowElevation,
             position = position,
             onClick = onClick,
-            isMenuOpen = showMenu,
-            onLongClick = {
-                if (enableCopyMenu) {
-                    showMenu = true
-                }
-            }
+            isMenuOpen = isMenuOpen,
+            onLongClick = onLongClick
         )
-
-        if (enableCopyMenu) {
-            DropdownMenu(
-                expanded = showMenu,
-                onDismissRequest = {
-                    showMenu = false
-                },
-                offset = DpOffset(
-                    x = with(density) { pressOffsetX.toDp() },
-                    y = 0.dp
-                )
-            ) {
-                DropdownMenuItem(
-                    text = {
-                        Text("Copy")
-                    },
-                    onClick = {
-                        scope.launch {
-                            clipboard.setClipEntry(
-                                ClipData.newPlainText(label, "$label: $value").toClipEntry()
-                            )
-                        }
-                        showMenu = false
-                    }
-                )
-
-                DropdownMenuItem(
-                    text = {
-                        Text("Copy value")
-                    },
-                    onClick = {
-                        scope.launch {
-                            clipboard.setClipEntry(
-                                ClipData.newPlainText(label, "$value").toClipEntry()
-                            )
-                        }
-                        showMenu = false
-                    }
-                )
-            }
-        }
     }
 }
 

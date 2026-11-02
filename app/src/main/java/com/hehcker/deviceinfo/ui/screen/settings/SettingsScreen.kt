@@ -156,7 +156,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                 item { position ->
                     SwitchItem(
                         title = "Use root",
-                        summary = "Read data apps can't access, like swap and zram",
+                        summary = "Read data apps can't access: swap devices, storage chip and its wear",
                         checked = useRoot,
                         onCheckedChange = ::toggleRoot,
                         position = position

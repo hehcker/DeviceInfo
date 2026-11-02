@@ -9,11 +9,25 @@ import com.hehcker.deviceinfo.core.shell.ShellExecutor
 
 object MemoryInfoProvider {
     @WorkerThread
-    fun get(context: Context): MemoryInfo = MemoryInfo(
-        ram = getRamInfo(context),
-        internalStorage = getInternalStorageInfo(),
-        swaps = getSwaps()
-    )
+    fun get(context: Context): MemoryInfo {
+        val memInfo = readMemInfo()
+        return MemoryInfo(
+            ram = getRamInfo(context),
+            internalStorage = getInternalStorageInfo(),
+            swaps = getSwaps(),
+            swapTotal = memInfo["SwapTotal"] ?: 0,
+            swapFree = memInfo["SwapFree"] ?: 0,
+            storageDevice = StorageDeviceProvider.get(),
+        )
+    }
+
+    private fun readMemInfo(): Map<String, Long> =
+        ShellExecutor.readLines("/proc/meminfo").orEmpty().mapNotNull { line ->
+            val name = line.substringBefore(':', "").takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            val kib = line.substringAfter(':').trim().substringBefore(' ').toLongOrNull()
+                ?: return@mapNotNull null
+            name to kib * 1024
+        }.toMap()
 
     private fun getRamInfo(context: Context): RamInfo {
         val activityManager = context.getSystemService(ActivityManager::class.java)
@@ -35,7 +49,6 @@ object MemoryInfoProvider {
         )
     }
 
-    // Example:
     // Filename          Type        Size     Used    Priority
     // /dev/block/zram0  partition   4194300  1024    -2
     @WorkerThread
